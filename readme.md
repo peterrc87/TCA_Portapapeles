@@ -67,6 +67,33 @@ El historial de portapapeles de Windows puede tener entradas duplicadas si usamo
 * árabe: Wafiq Taher
 
 ## Registro de cambios
+
+## Versión 0.6.0.
+
+* El complemento pasa a llamarse TCA-Portapapeles, cedido por Héctor J. Benítez Corredera.
+
+* Múltiples correcciones profundas en el código para mejorar el rendimiento y el funcionamiento con la gestión del portapapeles de Windows. Ahora es mucho más rápido y óptimo.
+
+* Eliminados los bloqueos y el lag al seleccionar texto y copiarlo.
+
+* El copiado de archivos es mucho más fluido.
+
+* Corregido el problema por el que se anunciaba "sin selección" al realizar una selección discontinua de archivos (pulsando Control+Flechas+Barra espaciadora) y luego Control+C para copiar. Ahora copia al portapapeles de forma correcta.
+
+* Corregido el copiado al portapapeles cuando se edita el nombre de un archivo o carpeta con F2, se selecciona todo y se copia con Control+C.
+
+* Corregida la selección y el copiado en documentos de tipo HTML como navegadores, gestores de correo, etc.
+
+* Mejorado el historial del portapapeles: ahora soporta texto con formato, antes solo admitía texto plano.
+
+* El historial ahora también admite archivos de cualquier tipo, no solo texto.
+
+* Se conservará el último texto o archivo copiado en el portapapeles tras reiniciar NVDA, comportamiento nativo por defecto de Windows.
+
+* Ampliada la compatibilidad: el complemento es compatible desde NVDA 2021.0 hasta NVDA 2026.1.
+
+* Otras correcciones y mejoras internas.
+
 ## Versión 0.5.1.
 
 * Actualizado idioma turco.
