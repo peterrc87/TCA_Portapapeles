@@ -12,7 +12,7 @@ Se incluyó al complemento la posibilidad de activar y desactivar sonidos que re
 
 ## Gestos de entrada...
 
-En el apartado de Gestos de entrada... de NVDA si buscamos la categoría TCA-Portapapeles podremos añadir una combinación de teclas que no viene asignada por defecto al historial para mostrar el dialogo.
+En el apartado de Gestos de entrada... de NVDA si buscamos la categoría TCA-Portapapeles podremos añadir una combinación de teclas que no viene asignada por defecto al historial para mostrar el diálogo.
 
 También tendremos un apartado donde poder modificar las teclas disparadoras referidas al portapapeles, este apartado solo modificarlo si nuestro lenguaje o sistema tiene otras teclas asignadas por defecto al portapapeles.
 
@@ -20,33 +20,33 @@ También tendremos un apartado donde poder modificar las teclas disparadoras ref
 
 En las opciones del NVDA en la categoría Opciones de TCA-Portapapeles podremos activar y desactivar a través de casillas de verificación tanto si deseamos sonidos como si deseamos tener el historial activado, también se podrá elegir si se desean recibir mensajes hablados.
 
-Si la casilla del historial esta activada tendremos un cuadro combinado en el cual elegir el tiempo de monitoreo del portapapeles y una casilla para activar o desactivar si queremos un sonido cuando se agregue algo al historial.
+Si la casilla del historial está activada tendremos un cuadro combinado en el cual elegir el tiempo de monitoreo del portapapeles y una casilla para activar o desactivar si queremos un sonido cuando se agregue algo al historial.
 
-Si la casilla esta desactivada tanto el cuadro combinado como el poder elegir si queremos sonidos en el historial no aparecerán.
+Si la casilla está desactivada tanto el cuadro combinado como el poder elegir si queremos sonidos en el historial no aparecerán.
 
 Advertir que si empezamos a recibir errores del portapapeles es conveniente aumentar el tiempo de monitoreo del portapapeles.
 
-## Dialogo del Historial
+## Diálogo del Historial
 
-Este dialogo tendremos que asignarle en gestos de entrada una combinación de teclas por defecto no viene asignada.
+Este diálogo tendremos que asignarle en gestos de entrada una combinación de teclas por defecto no viene asignada.
 
-El dialogo solo se abrirá cuando tenga una entrada guardada, mientras no tenga entradas no podremos abrirlo.
+El diálogo solo se abrirá cuando tenga una entrada guardada, mientras no tenga entradas no podremos abrirlo.
 
-Todo se nos informará con mensajes informativos al igual si ya tenemos el dialogo abierto.
+Todo se nos informará con mensajes informativos al igual si ya tenemos el diálogo abierto.
 
-Una vez abierto el dialogo consta de la lista de entradas que tenga y 4 botones que son los siguientes:
+Una vez abierto el diálogo consta de la lista de entradas que tenga y 4 botones que son los siguientes:
 
-* Borrar o Alt+B: Si pulsamos este botón borrara la entrada que la lista tenga el foco.
+* Borrar o Alt+B: Si pulsamos este botón borrará la entrada que la lista tenga el foco.
 
-* Borrar todo o Alt+T: Borrara todas las entradas del historial.
+* Borrar todo o Alt+T: Borrará todas las entradas del historial.
 
-* Refrescar o Alt+R: Refrescará el historial con las nuevas entradas agregadas, esto va bien por si agregamos al historial mientras el dialogo está abierto.
+* Refrescar o Alt+R: Refrescará el historial con las nuevas entradas agregadas, esto va bien por si agregamos al historial mientras el diálogo está abierto.
 
-* Cerrar o Alt+C, Escape o Alt+F4: Cerrara el dialogo del historial.
+* Cerrar o Alt+C, Escape o Alt+F4: Cerrará el diálogo del historial.
 
-Cuando estamos en la lista si pulsamos INTRO la entrada que tenga el foco se copiara a la aplicación que este detrás del dialogo de historial.
+Cuando estamos en la lista si pulsamos INTRO la entrada que tenga el foco se copiará a la aplicación que esté detrás del diálogo de historial.
 
-Por ejemplo, si tenemos abierto el bloc de notas y abrimos el historial y pulsamos INTRO en la primera entrada copiara al bloc de notas el ítem que tengamos seleccionado.
+Por ejemplo, si tenemos abierto el bloc de notas y abrimos el historial y pulsamos INTRO en la primera entrada copiará al bloc de notas el ítem que tengamos seleccionado.
 
 ## Limitaciones de TCA-Portapapeles
 
@@ -54,7 +54,7 @@ TCA-Portapapeles no es compatible con otros complementos que estén instalados y
 
 Hay que apuntar que las entradas en el historial se borrarán cuando reiniciemos NVDA.
 
-El historial de portapapeles de Windows puede tener entradas duplicadas si usamos el historial de TCA-Portapapeles. Tendremos que elegir cual deseamos usar.
+El historial de portapapeles de Windows puede tener entradas duplicadas si usamos el historial de TCA-Portapapeles. Tendremos que elegir cuál deseamos usar.
 
 ## Agradecimientos
 
@@ -104,7 +104,7 @@ El historial de portapapeles de Windows puede tener entradas duplicadas si usamo
 
 Para usar esta característica tendremos que asignar un gesto en el Gestor de entradas de NVDA en la categoría TCA-Portapapeles y Estadísticas del texto seleccionado.
 
-Cuando tengamos un texto seleccionado si pulsamos la combinación que hayamos asignado nos informara de:
+Cuando tengamos un texto seleccionado si pulsamos la combinación que hayamos asignado nos informará de:
 
 - Caracteres sin espacios de la selección.
 - Caracteres con espacios de la selección.
@@ -116,13 +116,13 @@ Cuando tengamos un texto seleccionado si pulsamos la combinación que hayamos as
 
 Para poder usar esta función tendremos que agregarle un gesto en el gestor de entradas.
 
-Tendremos que ir a la categoría TCA-Portapapeles y agregar el gesto que deseemos a la opción Ejecuta el dialogo para copiar al portapapeles parte de un texto seleccionado.
+Tendremos que ir a la categoría TCA-Portapapeles y agregar el gesto que deseemos a la opción Ejecuta el diálogo para copiar al portapapeles parte de un texto seleccionado.
 
 Bien cuando tengamos un texto seleccionado y lancemos esta opción se abrirá una ventana con una lista que contendrá todas las palabras del texto seleccionado.
 
 Dicha lista tiene casillas de selección por lo que tendremos que seleccionar aquellas palabras que deseemos para copiar al portapapeles.
 
-El texto que recibe este dialogo está limpio de símbolos de puntuación por lo que deberemos tener cuidado si alguna palabra viniera con puntuación por ejemplo esto hay que tener cuidado si seleccionamos un texto de programación y viene algo así:
+El texto que recibe este diálogo está limpio de símbolos de puntuación por lo que deberemos tener cuidado si alguna palabra viniera con puntuación por ejemplo esto hay que tener cuidado si seleccionamos un texto de programación y viene algo así:
 
 		if event.GetUnicodeKey()
 
@@ -132,7 +132,7 @@ eventGetUnicodeKey habiendo quitado el punto y los paréntesis.
 
 Esta opción principalmente está enfocada a texto simple, pero si se solicita puedo agregar una opción que muestre el texto con símbolos de puntuación.
 
-El dialogo no podrá ser abierto si ya tenemos un dialogo de historial abierto y viceversa.
+El diálogo no podrá ser abierto si ya tenemos un diálogo de historial abierto y viceversa.
 
 El texto que se copia al portapapeles es en orden de la selección original indiferentemente en que orden hayamos elegido los elementos en el dialogo.
 
@@ -144,9 +144,9 @@ Si deseamos seleccionar Hola, perro y hambre da igual que seleccionemos primero,
 
 Hola perro hambre
 
-Este dialogo necesita por lo menos una selección de dos palabras para ser llamado.
+Este diálogo necesita por lo menos una selección de dos palabras para ser llamado.
 
-Una vez en el dialogo es necesario al menos tener una palabra seleccionada para copiar al portapapeles.
+Una vez en el diálogo es necesario al menos tener una palabra seleccionada para copiar al portapapeles.
 
 * Añadida compatibilidad con NVDA 2023.1
 
@@ -163,13 +163,13 @@ Una vez en el dialogo es necesario al menos tener una palabra seleccionada para 
 
 Para activar dicho modo tendremos que asignarle un gesto en el gestor de entradas.
 
-Este modo ira bien para aquellos juegos que copian al portapapeles y necesitan de traducción.
+Este modo irá bien para aquellos juegos que copian al portapapeles y necesitan de traducción.
 
 En opciones del complemento tendremos la posibilidad de aumentar el refresco de actualización del portapapeles y la posibilidad de elegir el idioma destino de la traducción.
 
 El idioma origen en este caso del juego se detectará automáticamente y se traducirá lo copiado al portapapeles al idioma que hayamos elegido.
 
-Mientras el modo juego esta activado todas las órdenes del resto de complemento quedan deshabilitadas incluido el historial del portapapeles.
+Mientras el modo juego está activado todas las órdenes del resto de complemento quedan deshabilitadas incluido el historial del portapapeles.
 
 ## Versión 0.3.1.
 
@@ -181,7 +181,7 @@ Mientras el modo juego esta activado todas las órdenes del resto de complemento
 
 * Agregado detección si hay texto seleccionado al copiar.
 
-Ahora el complemento cuando demos a copiar si no detecta texto nos informara con un mensaje.
+Ahora el complemento cuando demos a copiar si no detecta texto nos informará con un mensaje.
 
 * Agregado el poder desactivar y activar rápidamente las funciones del complemento respecto al portapapeles.
 
@@ -193,7 +193,7 @@ Esto no afectará al historial que si está activo seguirá activo.
 
 * Agregado compatibilidad con teclados que usen caracteres cirílicos.
 
-Se soluciono un problema en distribuciones de teclado que usan caracteres cirílicos.
+Se solucionó un problema en distribuciones de teclado que usan caracteres cirílicos.
 
 * Agregados idiomas ruso, turco, italiano y Portugués Brasil.
 
@@ -235,19 +235,19 @@ Esto no afecta al historial de portapapeles de Windows.
 
 Ahora podremos elegir el tiempo de monitoreo como si deseamos un sonido cuando algo se copie al historial.
 
-* Se agrego compatibilidad con Word y Excel para que no anuncie las teclas del portapapeles.
+* Se agregó compatibilidad con Word y Excel para que no anuncie las teclas del portapapeles.
 
 * Ahora se monitorea el portapapeles por lo que cualquier complemento que copie al portapapeles ya es compatible, incluso el copiado de NVDA al foco
 
 ## Versión 0.1.2.
 
-* Se agrego Activar o desactivar anuncios hablados del portapapeles en opciones
+* Se agregó Activar o desactivar anuncios hablados del portapapeles en opciones
 
 En las aplicaciones permitidas nos omitirá los mensajes correspondientes a las teclas del portapapeles.
 
 ## Versión 0.1.1.
 
-* Se cambio la forma de gestionar las capturas del portapapeles y su gestión.
+* Se cambió la forma de gestionar las capturas del portapapeles y su gestión.
 
 * Se arregló el error que dejaba abierto el portapapeles.
 

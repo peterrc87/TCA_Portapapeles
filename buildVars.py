@@ -25,11 +25,11 @@ addon_info = {
 	# Translators: Long description to be shown for this add-on on add-on information from add-ons manager
 	"addon_description": _("Utilidades para el portapapeles, anuncio de las teclas e historial."),
 	# version
-	"addon_version": "0.6.0",
+	"addon_version": "0.6.0b",
 	# Author(s)
 	"addon_author": u"Peter Reina >peterrc87@gmail.com> Basado en zPortapapeles de: Héctor J. Benítez Corredera <xebolax@gmail.com> idea original Peter Vagner <peter.v@datagate.sk>",
 	# URL for the add-on documentation support
-	"addon_url": "https://github.com/hxebolax/zPortapapeles",
+	"addon_url": "https://github.com/peterrc87/TCA_Portapapeles",
 	# Documentation file name
 	"addon_docFileName": "readme.html",
 	# Minimum NVDA version supported (e.g. "2018.3.0", minor version is optional)
