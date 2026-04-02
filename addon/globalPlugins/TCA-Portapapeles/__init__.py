@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 # Copyright (C) 2026 Peter Reina <peterrc87@gmail.com>
 # Basado en zPortapapeles de Héctor J. Benítez Corredera <xebolax@gmail.com>
 # This file is covered by the GNU General Public License.
@@ -39,6 +39,7 @@ from . import ajustes
 from . import portapapeles as pt
 
 addonHandler.initTranslation()
+dirAddonPath = os.path.dirname(__file__)
 
 def disableInSecureMode(decoratedCls):
 	if globalVars.appArgs.secure:
@@ -92,18 +93,29 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		core.postNvdaStartup.unregister(self.postStartupHandler)
 		super().terminate()
 
-	def event_UIA_notification(self, obj, nextHandler, activityId=None, **kwargs):
-		# Función para detectar las combinaciones de teclas seleccionar todo,, copiar, pegar y borrar de Word y excel
-		if ajustes.voz == False:
-			if obj.appModule.appName == 'winword' and activityId in ('AccSN4', 'AccSN3'):
-				return
-			if obj.appModule.appName == 'excel' and activityId in ('Microsoft.Office.Excel.PrimaryUserActionComplete.CeCopy', 'Microsoft.Office.Excel.PrimaryUserActionComplete.CeCut', 'Microsoft.Office.Excel.PrimaryUserActionComplete.CePaste'):
-				return
-		nextHandler()
+	def audioOn(self, actionKey):
+		# actionKey es la clave fija (ej. "copy")
+		fichero_nombre = ajustes.soundsDict.get(actionKey)
+		if not fichero_nombre:
+			return
+			
+		fichero = os.path.join(dirAddonPath, "Sonidos", fichero_nombre)
+		if os.path.exists(fichero):
+			nvwave.playWaveFile(fichero)
+		return
 
-	def audioOn(self, event):
+	def audioOn(self, gesture):
 		#Función para capturar la combinación de teclas pulsada y reproducir el audio correspondiente
-		fichero = os.path.join(os.path.dirname(__file__), "Sonidos", ajustes.soundsDict.get(ajustes.messagesDict["+".join(event.modifierNames)+"+"+event.mainKeyName]))
+		combo = "+".join(gesture.modifierNames).lower()+"+"+gesture.mainKeyName.lower()
+		actionName = ajustes.messagesDict.get(combo)
+		if not actionName:
+			return
+		
+		fichero_nombre = ajustes.soundsDict.get(actionName)
+		if not fichero_nombre:
+			return
+			
+		fichero = os.path.join(dirAddonPath, "Sonidos", fichero_nombre)
 		if os.path.exists(fichero):
 			nvwave.playWaveFile(fichero)
 		return
@@ -116,7 +128,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		hasTextSelection = False
 		
 		# Método 1: Detección tradicional de texto
-		if hasattr(obj.treeInterceptor, 'TextInfo') and not obj.treeInterceptor.passThrough:
+		if hasattr(obj, 'treeInterceptor') and obj.treeInterceptor and not obj.treeInterceptor.passThrough:
 			try:
 				info = obj.treeInterceptor.makeTextInfo(textInfos.POSITION_SELECTION)
 			except (RuntimeError, NotImplementedError):
@@ -186,13 +198,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		parrafos = [e for e in texto.strip().splitlines() if e.strip() == '']
 		return [len(caracteres), len(espacios), len(palabras), lineas, [0 if len(parrafos)== 0 else len(parrafos) + 1]]
 
-	def script_gestos(self,gesture):
+	def script_gestos(self, gesture):
 		# Función que simulará la tecla pulsada y actuará ofreciendo la información.
 		# Optimizada para evitar bloqueos en Word y mantener compatibilidad en Navegadores.
 		
 		obj = api.getFocusObject()
 		combo = "+".join(gesture.modifierNames)+"+"+gesture.mainKeyName
-		actionName = ajustes.messagesDict.get(combo)
+		actionName = ajustes.messagesDict.get(combo.lower())
 		app = getattr(obj, 'appModule', None) if obj else None
 		appName = getattr(app, 'appName', None) if app else None
 		if appName == "whatsapp.root" and combo.lower() == "control+c":
@@ -203,16 +215,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			except:
 				pass
 		
-		# Determinar si es Word o Consola para aplicar lógica simplificada
+		# Determinar si es Word para aplicar lógica simplificada (evita bloqueos COM)
 		isWord = obj and appName == 'winword'
-		isConsole = obj and obj.windowClassName == 'ConsoleWindowClass'
 
 		# 1. Ejecución de la acción
-		# En consolas, Control+C debe funcionar como interrupción, así que lo enviamos directamente
-		if isConsole and combo.lower() == "control+c":
-			gesture.send()
-			return
-
 		if isWord:
 			# En Word, enviar la tecla directamente es lo más rápido y seguro para evitar el "pensando"
 			gesture.send()
@@ -222,8 +228,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			target = None
 			try:
 				if obj.treeInterceptor and obj.treeInterceptor.isReady:
-					# Si estamos en modo foco (passThrough activo), evitamos que el treeInterceptor maneje la selección total
-					if not (actionName == _("Seleccionar todo") and obj.treeInterceptor.passThrough):
+					# Para "Seleccionar todo" en modo foco web, forzamos gesture.send() para evitar selección masiva
+					isFocusMode = obj.treeInterceptor.passThrough or controlTypes.STATE_EDITABLE in obj.states
+					if actionName == _("Seleccionar todo") and isFocusMode:
+						gesture.send()
+						func = True # Marcamos como procesado para el flujo
+					else:
 						func = scriptHandler._getObjScript(obj.treeInterceptor, gesture, [])
 						target = obj.treeInterceptor
 				if not func:
@@ -231,7 +241,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 					target = obj
 			except: pass
 			
-			if func: func(target)
+			if func:
+				if func is not True:
+					func(target)
 			else: gesture.send()
 
 		if not ajustes.isActivo:
@@ -256,8 +268,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				return
 
 			# Para el resto (Pegar, Cortar, etc.)
-			if ajustes.voz: ui.message(actionName)
-			if ajustes.audio: self.audioOn(gesture)
+			if actionName:
+				if ajustes.voz: ui.message(actionName)
+				if ajustes.audio: self.audioOn(gesture)
 
 		def checkActualCopy():
 			# Verificación final mediante el portapapeles
@@ -269,6 +282,20 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 		# Ejecutamos el feedback con un retraso prudencial (200ms es seguro)
 		wx.CallLater(200, delayedFeedback)
+
+	# Translators: Descripción para el dialogo de Gestos de entrada de NVDA
+	script_gestos.__doc__ = _("Teclas predefinidas del portapapeles (cambiar solo en distribuciones de portapapeles distinto)")
+	# Translators: Nombre para la categoría en el dialogo de Gestos de entrada de NVDA
+	script_gestos.category = _("TCA-Portapapeles")
+	__gestures = {
+		"kb:control+a": "gestos",
+		"kb:control+c": "gestos",
+		"kb:control+e": "gestos",
+		"kb:control+v": "gestos",
+		"kb:control+x": "gestos",
+		"kb:control+y": "gestos",
+		"kb:control+z": "gestos",
+	}
 
 	# Translators: Descripción para el dialogo de Gestos de entrada de NVDA
 	@scriptHandler.script(gesture=None, description= _("Muestra la ventana de historial del portapapeles"),
@@ -439,20 +466,6 @@ _("""Ya hay una ventana del historial o de copia de texto abierta.
 
 No es posible tener dos ventanas a la vez.""")
 				ui.message(msg)
-
-	# Translators: Descripción para el dialogo de Gestos de entrada de NVDA
-	script_gestos.__doc__ = _("Teclas predefinidas del portapapeles (cambiar solo en distribuciones de portapapeles distinto)")
-	# Translators: Nombre para la categoría en el dialogo Gestos de entrada de NVDA
-	script_gestos.category = _("TCA-Portapapeles")
-	__gestures = {
-		"kb:Control+a": "gestos",
-		"kb:Control+c": "gestos",
-		"kb:Control+e": "gestos",
-		"kb:Control+v": "gestos",
-		"kb:Control+x": "gestos",
-		"kb:Control+y": "gestos",
-		"kb:Control+z": "gestos",
-	}
 
 class PortapapelesPanel(SettingsPanel):
 

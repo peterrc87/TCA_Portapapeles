@@ -314,6 +314,12 @@ def GetDictKeyName(theDict, theValue, start: str = None):
 			return key
 	return ''
 
+def get_sequence():
+	try:
+		return GetClipboardSequenceNumber()
+	except:
+		return 0
+
 def detect():
 	try:
 		return bool(IsClipboardFormatAvailable(CF_UNICODETEXT))
