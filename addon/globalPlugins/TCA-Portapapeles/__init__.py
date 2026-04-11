@@ -56,7 +56,35 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self.old = speech.getState()
 		self.monitor = None
 		self.monitorGame = None
+		self._lastSeqBeforeCopy = 0
 		ajustes._main = self
+		
+		# Inyectar una función en api para que otros complementos puedan avisar de copias automáticas
+		# Esto es mucho más seguro que parchear copyToClip
+		api.TCAPortapapeles_ignoreNextCopy = pt.ignore_next_copy
+		
+		# Parchear api.copyToClip para ignorar copias automáticas del corrector
+		self._original_copyToClip = api.copyToClip
+		def patched_copyToClip(text, isInternal=False):
+			try:
+				import sys
+				# Solo ignoramos si el stack trace indica que el origen es el corrector
+				curr_frame = sys._getframe(1)
+				while curr_frame:
+					module_name = curr_frame.f_globals.get('__name__', "").lower()
+					filename = curr_frame.f_code.co_filename.lower()
+					if "corrector" in module_name or "corrector" in filename:
+						if any(x in filename for x in ["globalplugins", "addons", "complementos"]):
+							pt.ignore_next_copy()
+							break
+					if any(x in module_name for x in ["virtualbuffer", "scripthandler", "keyboardhandler", "nvdaobjects", "appmodules", "script"]):
+						break
+					curr_frame = curr_frame.f_back
+			except:
+				pass
+			return self._original_copyToClip(text, isInternal)
+		api.copyToClip = patched_copyToClip
+		
 		if hasattr(globalVars, 'TCAPortapapeles'):
 			self.postStartupHandler()
 		core.postNvdaStartup.register(self.postStartupHandler)
@@ -80,6 +108,11 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self.monitorGame.pausar()
 
 	def terminate(self):
+		# Restaurar la función original al salir
+		try:
+			api.copyToClip = self._original_copyToClip
+		except:
+			pass
 		NVDASettingsDialog.categoryClasses.remove(PortapapelesPanel)
 		try:
 			self.monitor.kill()
@@ -203,11 +236,23 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		# Optimizada para evitar bloqueos en Word y mantener compatibilidad en Navegadores.
 		
 		obj = api.getFocusObject()
-		combo = "+".join(gesture.modifierNames)+"+"+gesture.mainKeyName
-		actionName = ajustes.messagesDict.get(combo.lower())
+		combo = "+".join(gesture.modifierNames).lower()+"+"+gesture.mainKeyName.lower()
+		actionName = ajustes.messagesDict.get(combo)
 		app = getattr(obj, 'appModule', None) if obj else None
-		appName = getattr(app, 'appName', None) if app else None
-		if appName == "whatsapp.root" and combo.lower() == "control+c":
+		appName = getattr(app, 'appName', None) if app else ""
+
+		# Capturamos el número de secuencia ANTES de la acción para verificar si cambió después
+		self._lastSeqBeforeCopy = pt.get_sequence()
+
+		# En consolas de comandos (cmd, python, etc.), Control+C es señal de interrupción.
+		# Pasamos el gesto directamente sin interceptar para no romper esa funcionalidad.
+		isConsole = obj and getattr(obj, 'windowClassName', '') in ('ConsoleWindowClass', 'CASCADIA_HOSTING_WINDOW_CLASS') \
+			or (obj and 'Console' in type(obj).__name__)
+		if isConsole and combo == "control+c":
+			gesture.send()
+			return
+
+		if appName == "whatsapp.root" and combo == "control+c":
 			try:
 				if hasattr(app, "script_copyMessage"):
 					app.script_copyMessage(gesture)
@@ -215,25 +260,30 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			except:
 				pass
 		
-		# Determinar si es Word para aplicar lógica simplificada (evita bloqueos COM)
+		# Determinar si es Word o Consola para aplicar lógica simplificada
 		isWord = obj and appName == 'winword'
+		
+		# Verificamos si es una aplicación web o Electron (Chromium, ChatGPT, etc.)
+		is_web_app = "chromium" in appName.lower() or "electron" in appName.lower() or "chatgpt" in appName.lower() or "pinokio" in appName.lower()
+		# Determinamos si estamos en modo lectura (Browse Mode)
+		is_browse_mode = obj and obj.treeInterceptor and obj.treeInterceptor.isReady and not obj.treeInterceptor.passThrough
 
 		# 1. Ejecución de la acción
-		if isWord:
-			# En Word, enviar la tecla directamente es lo más rápido y seguro para evitar el "pensando"
+		if isConsole and combo == "control+c":
+			gesture.send()
+			return
+
+		if isWord or (is_web_app and not is_browse_mode):
+			# En Word y aplicaciones Web/Electron en modo foco, enviar la tecla directamente
 			gesture.send()
 		else:
-			# Para el resto (incluyendo navegadores), buscamos el script de NVDA
+			# Para el resto (incluyendo navegadores en modo lectura), buscamos el script de NVDA
 			func = None
 			target = None
 			try:
 				if obj.treeInterceptor and obj.treeInterceptor.isReady:
-					# Para "Seleccionar todo" en modo foco web, forzamos gesture.send() para evitar selección masiva
-					isFocusMode = obj.treeInterceptor.passThrough or controlTypes.STATE_EDITABLE in obj.states
-					if actionName == _("Seleccionar todo") and isFocusMode:
-						gesture.send()
-						func = True # Marcamos como procesado para el flujo
-					else:
+					# Si estamos en modo foco (passThrough activo), evitamos que el treeInterceptor maneje la selección total
+					if not (actionName == _("Seleccionar todo") and obj.treeInterceptor.passThrough):
 						func = scriptHandler._getObjScript(obj.treeInterceptor, gesture, [])
 						target = obj.treeInterceptor
 				if not func:
@@ -241,9 +291,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 					target = obj
 			except: pass
 			
-			if func:
-				if func is not True:
-					func(target)
+			if func: func(target)
 			else: gesture.send()
 
 		if not ajustes.isActivo:
@@ -258,12 +306,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				return
 
 			if actionName == _("Copiar"):
-				# Verificación visual rápida (si no es Word, para evitar lag)
-				if not isWord and self.textSpy(obj):
+				# Verificación visual rápida (solo si no es Word/WebFocus, para evitar falsos "Sin selección")
+				if not isWord and not (is_web_app and not is_browse_mode) and self.textSpy(obj):
 					if ajustes.voz: ui.message(actionName)
 					if ajustes.audio: self.audioOn(gesture)
 				else:
-					# Si es Word o no detectamos visualmente, esperamos al portapapeles
+					# Si es Word o modo foco web, esperamos al portapapeles
 					wx.CallLater(300, checkActualCopy)
 				return
 
@@ -274,11 +322,15 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 		def checkActualCopy():
 			# Verificación final mediante el portapapeles
-			if pt.detect():
+			# La prueba definitiva es el cambio en el número de secuencia
+			if pt.get_sequence() != self._lastSeqBeforeCopy:
 				if ajustes.voz: ui.message(_("Copiar"))
 				if ajustes.audio: self.audioOn(gesture)
 			else:
-				if ajustes.voz: ui.message(_("Sin selección"))
+				# Si el número no cambió, es que NO se copió nada nuevo
+				# En campos web editables o aplicaciones Electron, no somos pesados con el mensaje de "Sin selección"
+				if not (is_web_app and not is_browse_mode):
+					if ajustes.voz: ui.message(_("Sin selección"))
 
 		# Ejecutamos el feedback con un retraso prudencial (200ms es seguro)
 		wx.CallLater(200, delayedFeedback)

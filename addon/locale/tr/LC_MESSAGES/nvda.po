@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: zPano 0.5\n"
+"Project-Id-Version: TCA-Pano\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
-"POT-Creation-Date: 2023-02-27 10:02+0100\n"
-"PO-Revision-Date: 2023-03-02 14:40+0300\n"
+"POT-Creation-Date: 2026-04-06 15:10+0300\n"
+"PO-Revision-Date: 2026-04-06 15:32+0300\n"
 "Last-Translator: Umut KORKMAZ <umutkork@gmail.com>\n"
 "Language-Team: Umut KORKMAZ <umutkork@gmail.com>\n"
 "Language: tr_TR\n"
@@ -11,56 +11,47 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.9\n"
 "X-Poedit-Basepath: ../../../globalPlugins\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPath-1: .\n"
 
-#. Add-on summary, usually the user visible name of the addon.
-#. Translators: Summary for this add-on
-#. to be shown on installation and add-on information found in Add-ons Manager.
-#. Translators: Nombre para la categoría en el dialogo Gestos de entrada de NVDA
-#: buildVars.py:23 addon\globalPlugins\TCA-Portapapeles\__init__.py:245
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:282
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:305
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:355
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:362
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:368
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:407
-msgid "TCA-Portapapeles"
-msgstr "zPano"
+#: TCA-Portapapeles/__init__.py:233 TCA-Portapapeles/__init__.py:254
+#: TCA-Portapapeles/ajustes.py:13 TCA-Portapapeles/ajustes.py:15
+#: TCA-Portapapeles/ajustes.py:32
+msgid "Seleccionar todo"
+msgstr "Tümünü Seç"
 
-#. Add-on description
-#. Translators: Long description to be shown for this add-on on add-on information from add-ons manager
-#: buildVars.py:26
-msgid "Utilidades para el portapapeles, anuncio de las teclas e historial."
-msgstr "Pano, önemli duyuru ve geçmiş için yardımcı programlar."
-
-#. Translators: Mensaje que informa de la acción de la combinación de tecla pulsada por el usuario
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:186
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:219
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:18
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:28
+#: TCA-Portapapeles/__init__.py:260 TCA-Portapapeles/__init__.py:278
+#: TCA-Portapapeles/ajustes.py:19 TCA-Portapapeles/ajustes.py:29
 msgid "Copiar"
 msgstr "Kopyala"
 
-#. Sin nada seleccionado
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:195
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:226
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:387
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:820
+#: TCA-Portapapeles/__init__.py:281 TCA-Portapapeles/__init__.py:453
+#: TCA-Portapapeles/__init__.py:858
 msgid "Sin selección"
 msgstr "Seçim yok"
 
-#. Translators: Descripción para el dialogo de Gestos de entrada de NVDA
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:243
+#: TCA-Portapapeles/__init__.py:287
+msgid ""
+"Teclas predefinidas del portapapeles (cambiar solo en distribuciones de "
+"portapapeles distinto)"
+msgstr "Varsayılan pano tuşları (yalnızca farklı pano düzenlerinde değişir)"
+
+#: TCA-Portapapeles/__init__.py:289 TCA-Portapapeles/__init__.py:303
+#: TCA-Portapapeles/__init__.py:348 TCA-Portapapeles/__init__.py:371
+#: TCA-Portapapeles/__init__.py:421 TCA-Portapapeles/__init__.py:428
+#: TCA-Portapapeles/__init__.py:434
+msgid "TCA-Portapapeles"
+msgstr "TCA-Pano"
+
+#: TCA-Portapapeles/__init__.py:301
 msgid "Muestra la ventana de historial del portapapeles"
 msgstr "Pano geçmişi penceresini göster"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:250
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:286
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:372
+#: TCA-Portapapeles/__init__.py:316 TCA-Portapapeles/__init__.py:352
+#: TCA-Portapapeles/__init__.py:438
 msgid ""
 "El modo juego esta activado.\n"
 "\n"
@@ -71,18 +62,11 @@ msgstr ""
 "Geçmiş penceresini kullanmak istiyorsanız lütfen önce oyun modunu devre dışı "
 "bırakın."
 
-#. Translators: Mensaje informativo de que el historial se encuentra vacío
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:259
+#: TCA-Portapapeles/__init__.py:325
 msgid "No hay nada en el historial de TCA-Portapapeles."
-msgstr "ZPano geçmişi boş."
+msgstr "TCA-Pano geçmişi boş."
 
-#. Translators: Mensaje informativo el cual le dice al usuario que no es posible abrir 2 ventanas del historial a la vez
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:267
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:399
-#| msgid ""
-#| "Ya hay una ventana del historial abierta.\n"
-#| "\n"
-#| "No es posible tener dos ventanas a la vez."
+#: TCA-Portapapeles/__init__.py:333 TCA-Portapapeles/__init__.py:465
 msgid ""
 "Ya hay una ventana del historial o de copia de texto abierta.\n"
 "\n"
@@ -92,42 +76,33 @@ msgstr ""
 "\n"
 "Aynı anda iki pencere açılamaz."
 
-#. Translators: Mensaje informativo que le indica al usuario que el historial no esta activado y como proceder si desea usarlo
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:274
+#: TCA-Portapapeles/__init__.py:340
 msgid ""
-"El historial del portapapeles no está activado.\n"
+"El historial del portapapeles está desactivado.\n"
 "\n"
-"Si desea usarlo, actívelo desde las opciones de NVDA en Opciones de "
-"TCA-Portapapeles."
+"Esta función no está disponible."
 msgstr ""
-"Pano geçmişi etkin değil.\n"
+"Pano geçmişi devre dışı bırakıldı.\n"
 "\n"
-"Etkinleştirmek isterseniz: NVDA>Tercihler>Ayarlar penceresinde, zPano "
-"Seçenekleri'ne gidebilirsiniz."
+"Bu özellik mevcut değil."
 
-#. Translators: Descripción para el dialogo de Gestos de entrada de NVDA
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:280
+#: TCA-Portapapeles/__init__.py:346
 msgid "Activar o desactivar las propiedades de TCA-Portapapeles"
-msgstr "ZPano özelliklerini aç veya kapat"
+msgstr "TCA-Pano özelliklerini Etkinleştir"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:294
+#: TCA-Portapapeles/__init__.py:360
 msgid "TCA-Portapapeles desactivado"
-msgstr "zPano kapalı"
+msgstr "TCA-Pano devre dışı"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:299
+#: TCA-Portapapeles/__init__.py:365
 msgid "TCA-Portapapeles activado"
-msgstr "zPano açık"
+msgstr "TCA-Pano Etkinleştirildi"
 
-#. Translators: Descripción para el dialogo de Gestos de entrada de NVDA
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:303
+#: TCA-Portapapeles/__init__.py:369
 msgid "Activar o desactivar modo juego"
-msgstr "Oyun modunu Etkinleştir veya devre dışı bırak"
+msgstr "Oyun modunu etkinleştir"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:310
-#| msgid ""
-#| "Tiene una ventana de historial abierta.\n"
-#| "\n"
-#| "Para ejecutar el modo juego ciérrela primero."
+#: TCA-Portapapeles/__init__.py:376
 msgid ""
 "Tiene una ventana de historial o de copia de texto abierta.\n"
 "\n"
@@ -137,31 +112,29 @@ msgstr ""
 "\n"
 "Oyun modunu çalıştırmak için lütfen önce kapatın."
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:332
+#: TCA-Portapapeles/__init__.py:398
 msgid "Modo juego de TCA-Portapapeles desactivado"
-msgstr "ZPano oyun modu devre dışı"
+msgstr "TCA-Pano Oyun Modu Devre Dışı"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:349
+#: TCA-Portapapeles/__init__.py:415
 msgid "Modo juego de TCA-Portapapeles activado"
-msgstr "ZPano oyun modu etkin"
+msgstr "TCA-Pano oyun modu etkinleştirildi"
 
-#. Translators: Descripción para el dialogo de Gestos de entrada de NVDA
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:353
+#: TCA-Portapapeles/__init__.py:419
 msgid "Leer portapapeles"
 msgstr "Panoyu oku"
 
-#. Translators: Descripción para el dialogo de Gestos de entrada de NVDA
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:360
+#: TCA-Portapapeles/__init__.py:426
 msgid "Estadísticas del texto seleccionado"
 msgstr "Seçilen metnin istatistikleri"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:366
+#: TCA-Portapapeles/__init__.py:432
 msgid ""
 "Ejecuta el dialogo para copiar al portapapeles parte de un texto seleccionado"
 msgstr ""
 "Seçili metnin bir kısmını panoya kopyalamak için iletişim kutusunu açar"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:392
+#: TCA-Portapapeles/__init__.py:458
 msgid ""
 "Solo tiene un elemento seleccionado, esta opción necesita más de un elemento "
 "para usarse"
@@ -169,114 +142,89 @@ msgstr ""
 "Yalnızca bir öğe seçtiniz, bu seçeneğin kullanılması için birden fazla öğe "
 "gerekiyor"
 
-#. Translators: Descripción para el dialogo de Gestos de entrada de NVDA
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:405
-msgid ""
-"Teclas predefinidas del portapapeles (cambiar solo en distribuciones de "
-"portapapeles distinto)"
-msgstr "Varsayılan pano tuşları (yalnızca farklı pano düzenlerinde değişir)"
-
-#. Translators: Titulo del panel del complemento en el dialogo de opciones de NVDA
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:421
+#: TCA-Portapapeles/__init__.py:473
 msgid "Opciones de TCA-Portapapeles"
-msgstr "ZPano Seçenekleri"
+msgstr "TCA-Pano Seçenekleri"
 
-#. Translators: Descripción para el checkbox de opciones
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:428
+#: TCA-Portapapeles/__init__.py:480
+msgid "Activar historial del portapapeles"
+msgstr "Pano geçmişini etkinleştir"
+
+#: TCA-Portapapeles/__init__.py:484
 msgid "Activar o desactivar anuncios hablados del portapapeles"
-msgstr "Pano için mesajları bildir"
+msgstr "Pano mesajlarını etkinleştir"
 
-#. Translators: Descripción para el checkbox de opciones
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:431
+#: TCA-Portapapeles/__init__.py:487
 msgid "Activar o desactivar sonidos del portapapeles"
-msgstr "Pano işlemlerinde ses çal"
+msgstr "Pano seslerini Etkinleştir"
 
-#. Translators: Descripción para el checkbox de opciones
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:434
-msgid "Activar o desactivar el historial del portapapeles"
-msgstr "Pano geçmişini aç"
-
-#. Translators: Descripción de la etiqueta del choice de opciones
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:438
+#: TCA-Portapapeles/__init__.py:490
 msgid "Elija un tiempo para actualizar el monitor del portapapeles"
 msgstr "Pano monitörünü yenilemek için bir zaman seçin"
 
-#. Translators: Descripción para el checkbox de opciones
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:440
+#: TCA-Portapapeles/__init__.py:492
 msgid "Notificar con un sonido cada vez que se agregue algo al historial"
 msgstr "Geçmişe bir şey eklendiğinde Ses çal"
 
-#. Translators: Descripción para el checkbox de opciones
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:443
+#: TCA-Portapapeles/__init__.py:495
 msgid "Hablar lo copiado al portapapeles y agregado al Historial"
-msgstr "Panoya kopyalananları ve Geçmiş'e eklenenleri bildir"
+msgstr "Panoya kopyalananları ve Geçmiş'e eklenenleri seslendir"
 
-#. Translators: Descripción de la etiqueta del choice de opciones
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:461
+#: TCA-Portapapeles/__init__.py:507
 msgid ""
 "Elija un tiempo para actualizar el monitor del portapapeles para el modo "
 "juego"
 msgstr "Oyun modunda pano monitörünü yenilemek için bir zaman seçin"
 
-#. Translators: Descripción de la etiqueta del choice de opciones
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:463
+#: TCA-Portapapeles/__init__.py:509
 msgid "Elija un idioma destino para la traducción en modo juego"
 msgstr "Oyun modunda çeviri için bir hedef dil seçin"
 
-#. Translators: Titulo de la ventana de dialogo del Historial
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:546
+#: TCA-Portapapeles/__init__.py:570
 msgid "Historial del Portapapeles"
 msgstr "Pano Geçmişi"
 
-#. Translators: Etiqueta para el listbox con atajo de tecla Alt+H
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:555
+#: TCA-Portapapeles/__init__.py:582
 msgid "&Historial:"
 msgstr "&Geçmiş:"
 
-#. Translators: Nombre del botón con tecla de atajo Alt+B
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:566
+#: TCA-Portapapeles/__init__.py:594
 msgid "&Borrar"
 msgstr "&Sil"
 
-#. Translators: Nombre del botón con tecla de atajo Alt+T
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:570
+#: TCA-Portapapeles/__init__.py:598
 msgid "Borrar &todo"
 msgstr "&Tümünü Sil"
 
-#. Translators: Nombre del botón con tecla de atajo Alt+R
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:574
+#: TCA-Portapapeles/__init__.py:602
 msgid "&Refrescar"
 msgstr "&Yenile"
 
-#. Translators: Nombre del botón con tecla de atajo Alt+C
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:578
+#: TCA-Portapapeles/__init__.py:606
 msgid "&Cerrar"
 msgstr "&Kapat"
 
-#. Translators: Mensaje informativo de pegado al foco
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:664
+#: TCA-Portapapeles/__init__.py:701
 msgid "Pegado al foco."
 msgstr "Odaklanmış."
 
-#. Translators: Titulo de la ventana de dialogo del Historial
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:715
+#: TCA-Portapapeles/__init__.py:753
 msgid "Selector de trozos de texto para copiar al portapapeles"
 msgstr "Panoya kopyalanacak metin bölüm seçicisi"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:724
+#: TCA-Portapapeles/__init__.py:762
 msgid "&Texto para seleccionar:"
 msgstr "Seçilecek me&tin:"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:734
+#: TCA-Portapapeles/__init__.py:772
 msgid "&Copiar al portapapeles lo seleccionado\n"
 msgstr "Seçilen öğeyi panoya &kopyala\n"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:737
-#| msgid "&Cerrar"
+#: TCA-Portapapeles/__init__.py:775
 msgid "Cerrar"
 msgstr "Kapat"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:758
+#: TCA-Portapapeles/__init__.py:796
 msgid ""
 "No tiene seleccionada ninguna palabra.\n"
 "\n"
@@ -286,15 +234,16 @@ msgstr ""
 "\n"
 "Panoya kopyalamak için en az bir kelime seçmelisiniz."
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:761
+#: TCA-Portapapeles/__init__.py:799
 msgid "Información"
 msgstr "Bilgi"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:803
+#: TCA-Portapapeles/__init__.py:841
 msgid "No hay texto en el portapapeles"
 msgstr "Panoda metin yok"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:825
+#: TCA-Portapapeles/__init__.py:863
+#, python-brace-format
 msgid ""
 "{} Caracteres (sin espacios).\n"
 "{} Caracteres (con espacios).\n"
@@ -308,139 +257,120 @@ msgstr ""
 "{} {}.\n"
 "{} {}."
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:832
+#: TCA-Portapapeles/__init__.py:870
 msgid "Palabra"
 msgstr "Kelime"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:832
+#: TCA-Portapapeles/__init__.py:870
 msgid "Palabras"
 msgstr "Kelime"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:833
+#: TCA-Portapapeles/__init__.py:871
 msgid "Línea"
 msgstr "Satır"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:833
+#: TCA-Portapapeles/__init__.py:871
 msgid "Líneas"
 msgstr "Satır"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:834
+#: TCA-Portapapeles/__init__.py:872
 msgid "Párrafos"
 msgstr "Paragraf"
 
-#: addon\globalPlugins\TCA-Portapapeles\__init__.py:834
+#: TCA-Portapapeles/__init__.py:872
 msgid "Párrafo"
 msgstr "Paragraf"
 
-#. Translators: Mensaje que informa de la acción de la combinación de tecla pulsada por el usuario
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:12
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:14
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:31
-msgid "Seleccionar todo"
-msgstr "Tümünü Seç"
-
-#. Translators: Mensaje que informa de la acción de la combinación de tecla pulsada por el usuario
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:16
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:29
+#: TCA-Portapapeles/ajustes.py:17 TCA-Portapapeles/ajustes.py:30
 msgid "Cortar"
 msgstr "Kes"
 
-#. Translators: Mensaje que informa de la acción de la combinación de tecla pulsada por el usuario
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:20
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:30
+#: TCA-Portapapeles/ajustes.py:21 TCA-Portapapeles/ajustes.py:31
 msgid "Pegar"
 msgstr "Yapıştır"
 
-#. Translators: Mensaje que informa de la acción de la combinación de tecla pulsada por el usuario
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:22
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:32
+#: TCA-Portapapeles/ajustes.py:23 TCA-Portapapeles/ajustes.py:33
 msgid "Rehacer"
 msgstr "Yinele"
 
-#. Translators: Mensaje que informa de la acción de la combinación de tecla pulsada por el usuario
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:24
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:33
+#: TCA-Portapapeles/ajustes.py:25 TCA-Portapapeles/ajustes.py:34
 msgid "Deshacer"
 msgstr "Geri al"
 
-#. Translators: Descripción de item para el choice del tiempo de opciones
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:47
+#: TCA-Portapapeles/ajustes.py:48
 msgid "1 décima de segundo"
 msgstr "1 saniyenin onda biri"
 
-#. Translators: Descripción de item para el choice del tiempo de opciones
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:49
+#: TCA-Portapapeles/ajustes.py:50
 msgid "2 décimas de segundo"
 msgstr "2 saniyenin onda biri"
 
-#. Translators: Descripción de item para el choice del tiempo de opciones
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:51
+#: TCA-Portapapeles/ajustes.py:52
 msgid "3 décimas de segundo"
 msgstr "3 saniyenin onda biri"
 
-#. Translators: Descripción de item para el choice del tiempo de opciones
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:53
+#: TCA-Portapapeles/ajustes.py:54
 msgid "4 décimas de segundo"
-msgstr "4 saniyenin onda biri"
+msgstr "4 décimas de segundo"
 
-#. Translators: Descripción de item para el choice del tiempo de opciones
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:55
+#: TCA-Portapapeles/ajustes.py:56
 msgid "5 décimas de segundo"
 msgstr "5 saniyenin onda biri"
 
-#. Translators: Descripción de item para el choice del tiempo de opciones
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:57
+#: TCA-Portapapeles/ajustes.py:58
 msgid "1 segundo"
 msgstr "1 saniye"
 
-#. Lista con idiomas para las traducciones
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:61
+#: TCA-Portapapeles/ajustes.py:62
 msgid "Alemán"
 msgstr "Almanca"
 
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:61
+#: TCA-Portapapeles/ajustes.py:62
 msgid "Árabe"
 msgstr "Arapça"
 
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:61
+#: TCA-Portapapeles/ajustes.py:62
 msgid "Croata"
 msgstr "Hırvatça"
 
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:61
+#: TCA-Portapapeles/ajustes.py:62
 msgid "Español"
 msgstr "İspanyolca"
 
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:61
+#: TCA-Portapapeles/ajustes.py:62
 msgid "Francés"
 msgstr "Fransızca"
 
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:61
+#: TCA-Portapapeles/ajustes.py:62
 msgid "Inglés"
 msgstr "İngilizce"
 
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:61
+#: TCA-Portapapeles/ajustes.py:62
 msgid "Italiano"
 msgstr "İtalyanca"
 
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:61
+#: TCA-Portapapeles/ajustes.py:62
 msgid "Polaco"
 msgstr "Lehçe"
 
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:61
+#: TCA-Portapapeles/ajustes.py:62
 msgid "Portugués"
 msgstr "Portekizce"
 
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:61
+#: TCA-Portapapeles/ajustes.py:62
 msgid "Ruso"
 msgstr "Rusça"
 
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:61
+#: TCA-Portapapeles/ajustes.py:62
 msgid "Turco"
 msgstr "Türkçe"
 
-#: addon\globalPlugins\TCA-Portapapeles\ajustes.py:61
+#: TCA-Portapapeles/ajustes.py:62
 msgid "Ucraniano"
 msgstr "Ukraynaca"
+
+#~ msgid "Utilidades para el portapapeles, anuncio de las teclas e historial."
+#~ msgstr "Pano, önemli duyuru ve geçmiş için yardımcı programlar."
 
 #~ msgid "TCA-Portapapeles no se puede usar en escritorios seguros"
 #~ msgstr "zPano, güvenli masaüstlerinde kullanılamaz"

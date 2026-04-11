@@ -1,156 +1,190 @@
-# zPano Kılavuzu:
+# TCA-Pano Kılavuzu
 
-Bu eklenti, Fake Clipboard eklentisinin tabanına sahiptir.  
+**Yazar:** Peter Reina [peterrc87@gmail.com](mailto:peterrc87@gmail.com)
+**Temel alınan:** Héctor J. Benítez Corredera tarafından geliştirilen zPortapapeles [xebolax@gmail.com](mailto:xebolax@gmail.com)
+**Orijinal fikir:** Peter Vagner [peter.v@datagate.sk](mailto:peter.v@datagate.sk)
 
-zPano ile kopyalama, yapıştırma, geri alma, kesme ve tümünü seçme işlemleri için ilgili kısa yol tuşlarına bastığımızda bildirim duyarız.  
+Bu eklenti, Fake Clipboard Announcement eklentisini temel alır.
 
-Mesajları güçlendiren sesleri etkinleştirme ve devre dışı bırakma imkanının yanı sıra odağı kopyalayabileceğimiz bir geçmiş penceresi de eklentiye dahil edildi.  
+TCA-Pano ile kopyalama, yapıştırma, geri alma, kesme ve tümünü seçme tuşlarına basıldığında bildirim alırız.
 
-## Girdi hareketleri...
+Eklentiye, mesajları destekleyen sesleri açıp kapatma ve ayrıca odak konumuna kopyalama yapabileceğimiz bir geçmiş özelliği eklenmiştir.
 
-NVDA Girdi Hareketleri... bölümünde, zPano kategorisini ararsak, Geçmiş penceresini görüntülemek için  varsayılan olarak atanmamış bir tuş kombinasyonu ekleyebiliriz.  
+## Girdi Hareketleri...
 
-Ayrıca panoya atıfta bulunulan tetik tuşlarını değiştirebileceğimiz bir bölümümüz olacak, bu bölüm ancak dilimiz veya sistemimiz panoya varsayılan olarak atanmış başka tuşlara sahipse değiştirilebilir.  
+NVDA’nın Girdi Hareketleri bölümünde TCA-Pano kategorisini ararsak, geçmiş penceresini göstermek için varsayılan olarak atanmış olmayan bir tuş kombinasyonu ekleyebiliriz.
 
-## Eklenti Seçenekleri:  
+Ayrıca pano ile ilgili tetikleyici tuşları değiştirebileceğimiz bir bölüm de vardır. Bu bölüm yalnızca diliniz veya sisteminiz panoya farklı tuşlar atıyorsa değiştirilmelidir.
 
-NVDA>Tercihler>Ayarlar iletişim kutusu içerisinde bulunan zPano seçeneklerinde, hem sesli bildirim istiyorsak hem de geçmişin etkinleştirilmesini istiyorsak onay kutularından etkinleştirip devre dışı bırakabiliriz, ayrıca Ses çalma özelliğini de isteyip istemediğimizi seçebiliriz.  
+## Eklenti Seçenekleri
 
-Geçmiş onay kutusu etkinleştirilirse, pano izleme süresini seçebileceğimiz bir seçim kutusu, geçmişe bir öğe eklendiğinde ses çalınmasını istersek de bir başka onay kutusu daha olacaktır.  
+NVDA Ayarlar iletişim kutusunda, TCA-Pano seçenekleri kategorisinde; sesleri etkinleştirmek/devre dışı bırakmak, geçmişi etkinleştirmek/devre dışı bırakmak ve konuşma mesajlarını almak isteyip istemediğimizi belirlemek için onay kutuları bulunur.
 
-Geçmişi etkinleştir onay Kutusunun seçimi kaldırılırsa, hem birleşik seçim kutusu hem de geçmişte ses isteyip istemediğimizi seçme özelliği görünmez.  
+Geçmiş seçeneği aktifse, pano izleme süresini seçebileceğimiz bir açılır liste ve geçmişe bir şey eklendiğinde ses çalınıp çalınmayacağını belirleyen bir onay kutusu görünür.
 
-Pano hatalarını almaya başlarsak pano izleme süresini artırmanın uygun olduğunu unutmamalıyız.  
+Bu seçenek devre dışıysa, açılır liste ve ses seçimi görünmez.
 
-## Geçmiş İletişim Kutusu:  
+Pano hataları almaya başlarsak, pano izleme süresini artırmamız önerilir.
 
-Pano geçmişi iletişim kutusu için varsayılanda kısa yol atanmamıştır. Görüntülüyebilmek için Girdi hareketleri içerisinden bir tuş  atamamız gerekir.  
+## Geçmiş Penceresi
 
-Geçmiş içerisinde görebileceğimiz öğeler varsa bu iletişim kutusunu açabiliriz. Aksi taktirde açılmaz.  
+Bu pencere için Girdi Hareketleri bölümünden bir tuş kombinasyonu atanmalıdır; varsayılan olarak atanmamıştır.
 
-İletişim kutusu açıldığında, geçmiş öğelerinin  bulunduğu liste ve aşağıdaki 4 düğmeden oluşur:  
+Pencere yalnızca kayıtlı bir giriş olduğunda açılır. Giriş yoksa açılamaz.
 
-* Sil Alt+S: Bu düğmeye basarsak, listede odaklanılan girişi siler.
-* Tümünü Sil Alt+T: Tüm geçmiş girdilerini siler.
-* Yenile Alt+Y: Geçmiş iletişim kutusu açıkken eklenen yeni öğeleri görebilmek için kullanılır.
-* Kapat Alt+K, Escape veya Alt+F4: Geçmiş iletişim kutusunu kapatır.  
+Her şey bilgilendirici mesajlarla iletilir; pencere zaten açıksa da bilgi verilir.
 
-Listedeyken ENTER tuşuna basarsak, odaktaki giriş, geçmiş iletişim kutusunun arkasındaki uygulamaya kopyalanacaktır.  
+Pencere açıldığında, giriş listesi ve aşağıdaki 4 buton bulunur:
 
-Örneğin, not defterimiz açıksa, geçmişi açarsak ve ilk girişte ENTER'a basarsak, seçilen öğeyi not defterine kopyalayacaktır.  
+* Sil veya Alt+S: Odaktaki giriş silinir.
+* Tümünü sil veya Alt+T: Tüm geçmiş silinir.
+* Yenile veya Alt+Y: Yeni eklenen girişlerle geçmişi günceller. Pencere açıkken yeni girişler eklenirse faydalıdır.
+* Kapat veya Alt+K, Escape ya da Alt+F4: Geçmiş penceresini kapatır.
 
-## zPano'nun sınırlamaları:  
+Listede ENTER tuşuna basarsak, odaktaki giriş arka plandaki uygulamaya kopyalanır.
 
-zPano, Fake Clipboard veya Clipspeak gibi aynı işlevi gerçekleştiren diğer eklentilerle uyumlu değildir. Bu eklentiler yüklüyse ve zPano kullanılmak isteniyorsa, iki eklentinin de devre dışı bırakılması gerekir.  
+Örneğin, Not Defteri açıkken geçmişi açıp ilk girişte ENTER’a basarsak, seçili öğe Not Defteri’ne kopyalanır.
 
-NVDA'yı yeniden başlattığımızda geçmiş girişlerinin silineceğini unutmayın.  
+## TCA-Pano Sınırlamaları
 
-zPano geçmişini kullanırsak, Windows pano geçmişinde yinelenen girişler olabilir. Hangisini kullanmak istersek seçmemiz gerekir.  
+TCA-Pano, Fake Clipboard Announcement veya Clipspeak gibi aynı işi yapan diğer eklentilerle uyumlu değildir. Bu tür eklentiler devre dışı bırakılmalıdır.
 
-## teşekkürler:  
+NVDA yeniden başlatıldığında geçmiş temizlenir.
 
-* Javi Domínguez: Özverili yardımları ve pano izleme işlevine katkıda bulunduğu için.
-* Portekizce Brezilya: pedro-hdias
+Windows pano geçmişi ile birlikte kullanıldığında, çift kayıtlar oluşabilir. Hangisini kullanacağınızı seçmelisiniz.
+
+## Teşekkürler
+
+* Javi Domínguez: Özverili yardımı ve pano izleme özelliğine katkısı için.
+* Brezilya Portekizcesi: pedro-hdias
 * Rusça: Valentin Kupriyanov
 * Türkçe: Umut KORKMAZ
 * İtalyanca: Alessio Lenzi
 * Fransızca: Rémy Ruiz
 * Arapça: Wafiq Taher
 
-# Sürüm Geçmişi:
-## Sürüm 0.4.2:
+## Değişiklik Günlüğü
 
-* 1024 karakterden uzun panolar dahil pano içeriğini okuma özelliği eklendi.
+## Sürüm 0.6.0
 
-## Sürüm 0.4.1:
+* Eklentinin adı TCA-Pano olarak değiştirildi (Héctor J. Benítez Corredera tarafından devredildi).
+* Performans ve Windows pano yönetimi için kodda büyük iyileştirmeler yapıldı. Artık çok daha hızlı ve verimli.
+* Metin seçimi ve kopyalama sırasında oluşan donma ve gecikmeler kaldırıldı.
+* Dosya kopyalama daha akıcı hale getirildi.
+* Süreksiz seçimlerde "seçim yok" hatası düzeltildi.
+* Dosya veya klasör adı düzenlenirken (F2) kopyalama hatası düzeltildi.
+* HTML belgelerinde (tarayıcılar, e-posta istemcileri vb.) seçim ve kopyalama düzeltildi.
+* Geçmiş geliştirilerek biçimlendirilmiş metin desteği eklendi.
+* Artık metin dışında her tür dosya da desteklenir.
+* NVDA yeniden başlatıldığında son kopyalanan öğe korunur (Windows’un varsayılan davranışı).
+* NVDA 2021.0 ile 2026.1 arasında uyumluluk sağlandı.
+* Diğer hata düzeltmeleri ve iyileştirmeler.
 
-* Oyun modu yenileme süresini kaydetme sorunu düzeltildi.
+## Sürüm 0.5.1
 
-## Sürüm 0.4.
+* Türkçe güncellendi.
+
+## Sürüm 0.5
+
+* Seçili metin istatistikleri eklendi.
+Bu özellik için Girdi Hareketleri bölümünde bir tuş atanmalıdır.
+Seçili metin için şu bilgiler verilir:
+* Boşluksuz karakter sayısı
+* Boşluklu karakter sayısı
+* Kelime sayısı
+* Satır sayısı
+* Paragraf sayısı
+- Seçili metnin parçalarını kopyalama özelliği eklendi.
+Bu özellik için de bir tuş atanmalıdır.
+Seçili metindeki tüm kelimelerin listelendiği bir pencere açılır.
+İstenilen kelimeler seçilerek panoya kopyalanır.
+Metin noktalama işaretlerinden arındırılır. Örneğin:
+
+```
+if event.GetUnicodeKey()
+```
+
+şu şekilde görünür:
+
+```
+eventGetUnicodeKey
+```
+
+Bu özellik daha çok basit metinler içindir.
+
+Pencere, geçmiş penceresi açıkken açılamaz.
+
+Kopyalanan metin, seçimdeki orijinal sıraya göre alınır.
+
+Örnek:
+
+“Merhaba, nasılsın, köpek aç”
+
+Seçilen kelimeler hangi sırayla seçilirse seçilsin, sonuç:
+
+“Merhaba köpek aç”
+
+En az iki kelime seçilmelidir.
+
+## Sürüm 0.4.2
+
+* 1024 karakterden uzun pano içerikleri okunabilir hale getirildi.
+
+## Sürüm 0.4.1
+
+* Oyun modu yenileme süresi hatası düzeltildi.
+
+## Sürüm 0.4
 
 * Oyun modu eklendi.
 
-Bu modu etkinleştirmek için, girdi Hareketleri penceresinde bir hareket atamamız gerekir.  
+Bu mod, panoya kopyalayıp çeviri gerektiren oyunlar için uygundur.
 
-Bu mod, panoya kopyalanan ve çeviriye ihtiyaç duyan oyunlar için iyi çalışır.  
+Kaynak dil otomatik algılanır ve seçilen dile çevrilir.
 
-Eklenti seçeneklerinde, pano güncellemesinin yenileme hızını artırma ve çevirinin hedef dilini seçme olanağına sahip olacağız.  
+Bu mod aktifken diğer tüm özellikler devre dışıdır.
 
-Bu durumda oyunun kaynak dili otomatik olarak algılanacak ve panoya kopyalananlar seçtiğimiz dile çevrilecektir.  
+## Sürüm 0.3.1
 
-Oyun modu etkinleştirilirken, pano geçmişi de dahil olmak üzere eklentinin geri kalan tüm komutları devre dışı bırakılır.  
+* Güvenli ekranlarda çalışmayı engelleyen sistem yeniden yazıldı.
+* Arapça eklendi.
 
-## Sürüm 0.3.1.
+## Sürüm 0.3
 
-* Eklentinin güvenli ekranlarda çalışmasını önlemek için güncelleme yapıldı.
-* Arapça dil eklendi.
+* Kopyalama sırasında seçim kontrolü eklendi.
 
-## Sürüm 0.3:
+* Hızlı aç/kapa özelliği eklendi.
 
-* Kopyalama sırasında metin seçilirse algılama eklendi.
+## Sürüm 0.2
 
-Artık kopyaladığımızda metin algılamıyorsa eklenti bize bir mesaj ile bildirecektir.  
+* Pano işlemleri cTypes ile yeniden yazıldı.
 
-* Pano ile ilgili eklenti işlevlerini hızlı bir şekilde devre dışı bırakabilme ve etkinleştirebilme özelliği eklendi.
+## Sürüm 0.1.5
 
-Girdi hareketlerinde, panoya atıfta bulunulanları hızlı bir şekilde etkinleştirmek ve devre dışı bırakmak için bir kombinasyon yapılandırabiliriz.  
+* Kopyalanan içerik sesli okunur.
 
-Panoyu devre dışı bıraktığımızda mesajlar, NVDA'nın pano için önceden tanımladığı mesajlarla birlikte Windows'un yerel mesajları olacaktır.  
+* İlk başlatmada pano temizlenir (uyarı: önemli veri silinebilir).
 
-Bu, aktif olduğu takdirde etkin olan geçmişi etkilemeyecektir.  
+## Sürüm 0.1.4
 
-* Kiril karakterlerini kullanan klavyeler için destek eklendi.
+* Pano veri alma yöntemi değiştirildi.
 
-Kiril karakterlerini kullanan klavye düzenlerindeki bir sorun düzeltildi.  
+## Sürüm 0.1.3
 
-* Rusça, Türkçe ve Portekizce Brezilya dilleri eklendi.
+* Minimum NVDA sürümü 2021.2 oldu.
 
-## Sürüm 0.2:
+## Sürüm 0.1.2
 
-* Tüm pano işlevleri cTypes olarak değiştirildi.
-* Artık pano, NVDA ve wxpython işlevlerini kullanmaktan kaçınarak sistem işlevleriyle doğrudan ele alınacaktır.
-* Eklenti çevrilmeye hazır hale getirildi.
+* Konuşma bildirimleri aç/kapa eklendi.
 
-## Sürüm 0.1.5:
+## Sürüm 0.1.1
 
-* Panoya kopyalananları ve Geçmişe eklenenleri duyrur.
+* Pano yönetimi iyileştirildi.
 
-Eklenti seçeneklerinde Pano geçmişini aç seçeneğini etkinleştirdiysek, bir seçeneğe daha sahibiz.
+## Sürüm 0.1
 
-Bu seçenek ile geçmişe ne kopyalanırsa sesçendirilecektir.  
+* İlk sürüm.
 
-Sadece son kopyalanan diziden bahsedilecek ve kopyalanan başka bir dizi tekrar söyleninceye kadar tekrarlanmayacaktır.
+---
 
-* Eklentiyi ilk kez başlattığınızda pano temizlenecektir.
-
-Artık NVDA'yı başlattığımızda panoda bulunanları kopyalamayacak, pano boş olacak.  
-
-Bu, Windows pano geçmişini etkilemez.  
-
-*** Uyarı: Panoda sahip olduğumuz önemli bir şeyin silinebileceğinden bunu dikkate almalıyız. ***
-
-## Sürüm 0.1.4:
-
-* Pano verilerini alma şekli değiştirildi.
-
-## Sürüm 0.1.3:
-
-* Kullanılacak minimum sürüm olarak NVDA 2021.2'ye eklenti gereksinimi yüklendi.
-* Geçmiş için seçenekler eklendi.
-* Artık geçmişe bir şey kopyalandığında ses istiyormuş gibi izleme süresini seçebiliriz.
-* Pano anahtarlarını duyurmamak için Word ve Excel desteği eklendi.
-* Pano artık izleniyor, böylece panoya kopyalayan herhangi bir eklenti artık destekleniyor, hatta NVDA'dan odaklanmaya kopyalama bile.
-
-## Sürüm 0.1.2:
-
-* Seçeneklerde pano sesli duyurularını etkinleştir veya devre dışı bırak eklendi.
-* İzin verilen uygulamalarda pano tuşlarına karşılık gelen mesajları atlayacaktır.
-
-## Sürüm 0.1.1:
-
-* Pano yakalamaları ve bunların yönetme şekli değiştirildi.
-* Panoyu açık bırakan hata düzeltildi.
-
-## Sürüm 0.1:
-
-* İlk Sürüm.
+İstersen bunu senin için `.md` dosyası olarak da hazırlayıp indirebileceğin hale getirebilirim.

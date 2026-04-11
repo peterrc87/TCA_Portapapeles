@@ -13,6 +13,7 @@ from time import sleep
 import os
 import sys
 import ctypes
+import time
 from ctypes.wintypes import BOOL, HWND, HANDLE, HGLOBAL, UINT, LPVOID
 from ctypes import c_size_t as SIZE_T
 from typing import (Any, Callable, Dict, List, Iterable, Tuple) 
@@ -96,6 +97,14 @@ GMEM_ZEROINIT = 0x0040
 
 unicode_type = type(u'')
 
+# Variable global para ignorar la próxima copia (útil para evitar conflictos con otros complementos)
+# Usamos un timestamp para que expire automáticamente (ej. 2 segundos)
+ignore_next_copy_time = 0
+
+def ignore_next_copy():
+	global ignore_next_copy_time
+	ignore_next_copy_time = time.time()
+
 def clean():
 	# Función para borrar el portapapeles
 	try:
@@ -114,10 +123,11 @@ def get_full_data():
 	file_names = []
 	
 	try:
-		for _ in range(5):
+		# Aumentamos a 10 intentos con 10ms entre ellos para dar tiempo a aplicaciones pesadas (Electron/Web)
+		for _ in range(10):
 			if OpenClipboard(None):
 				break
-			sleep(0.005)
+			sleep(0.01)
 		else:
 			return None
 			
@@ -221,12 +231,12 @@ def get():
 		if not isText and not isFiles:
 			return None
 			
-		# Intentamos abrir el portapapeles de forma rápida con reintentos mínimos
-		# 2 intentos de 1ms es suficiente para feedback rápido sin bloquear
-		for _ in range(2):
+		# Intentamos abrir el portapapeles con reintentos moderados
+		# 10 intentos de 5ms es un equilibrio seguro
+		for _ in range(10):
 			if OpenClipboard(None):
 				break
-			sleep(0.001)
+			sleep(0.005)
 		else:
 			return None
 			
@@ -275,13 +285,13 @@ def put(text):
 			text = text.decode('mbcs')
 		data = text.encode('utf-16le')
 		
-		# Intentamos abrir el portapapeles con tiempo de espera reducido
-		for _ in range(3):  # Reducido a 3 intentos para menor retardo
+		# Intentamos abrir el portapapeles con reintentos moderados
+		for _ in range(10):  # Aumentamos a 10 intentos
 			if OpenClipboard(None):
 				break
-			sleep(0.005)  # Reducido a 5ms entre intentos
+			sleep(0.01)  # Aumentamos a 10ms entre intentos
 		else:
-			return False  # Si no podemos abrir el portapapeles después de 3 intentos, devolvemos False
+			return False  # Si no podemos abrir el portapapeles después de 10 intentos, devolvemos False
 			
 		try:
 			EmptyClipboard()
@@ -365,6 +375,7 @@ class ClipMonitor(Thread):
 				if seq == self._seq:
 					sleep(0.02)
 					continue
+				
 				self._seq = seq
 				
 				# Obtenemos los datos completos (texto + formatos)
@@ -373,14 +384,53 @@ class ClipMonitor(Thread):
 					sleep(self.tiempo / 2)
 					continue
 				
-				clip_text = full_data['text']
+				clip_text = full_data.get('text', "")
+				has_formats = len(full_data.get('formats', {})) > 0
 				
+				# Validación estricta: No añadir si no hay texto significativo Y no hay formatos
+				# Ignoramos si el texto es solo espacios, saltos de línea o está vacío
+				if not clip_text.strip() and not has_formats:
+					sleep(self.tiempo / 2)
+					continue
+				
+				# Caso especial para echo off | clip o limpiezas similares
+				# A veces mandan la palabra "off" o similares en procesos de limpieza
+				# Localización para español e inglés
+				cleaned_text = clip_text.strip().lower()
+				if cleaned_text in ["off", "echo off", "echo está desactivado.", "echo está desactivado", "echo is off.", "echo is off"] and not has_formats:
+					sleep(self.tiempo / 2)
+					continue
+
 				try:
 					# Usamos un bloque try-finally para asegurar que el candado siempre se libere
 					self.__candado.acquire()
 					
 					if self.pausa:
 						continue
+
+					# Verificamos si hay una señal de ignorar activa
+					global ignore_next_copy_time
+					if ignore_next_copy_time > 0:
+						if time.time() - ignore_next_copy_time < 2.0:
+							ignore_next_copy_time = 0
+							continue
+						else:
+							ignore_next_copy_time = 0
+							
+					# Verificamos el foco actual para evitar conflictos con el corrector
+					try:
+						obj = api.getFocusObject()
+						if obj:
+							# Detección específica por nombre de archivo del módulo (más fiable)
+							app = getattr(obj, 'appModule', None)
+							appName = getattr(app, 'appName', "").lower() if app else ""
+							windowClass = getattr(obj, 'windowClassName', "").lower()
+							
+							# El corrector ortográfico suele tener "corrector" en su appName o clase
+							if "corrector" in appName or "corrector" in windowClass:
+								continue
+					except:
+						pass
 						
 					# Verificamos usando solo el texto para la comparación
 					if clip_text != self.clipTemp and clip_text != self.__borrado:
@@ -512,6 +562,27 @@ class ClipMonitorGame(Thread):
 				if self.pausa:
 					continue
 
+				# Verificamos si hay una señal de ignorar activa
+				global ignore_next_copy_time
+				if ignore_next_copy_time > 0:
+					if time.time() - ignore_next_copy_time < 2.0:
+						ignore_next_copy_time = 0
+						continue
+					else:
+						ignore_next_copy_time = 0
+
+				# Verificamos el foco actual para evitar conflictos con el corrector
+				try:
+					obj = api.getFocusObject()
+					if obj:
+						app = getattr(obj, 'appModule', None)
+						appName = getattr(app, 'appName', "").lower() if app else ""
+						windowClass = getattr(obj, 'windowClassName', "").lower()
+						if "corrector" in appName or "corrector" in windowClass:
+							continue
+				except:
+					pass
+
 				# Pequeña pausa para permitir que la aplicación termine la operación de escritura
 				# 0.1s es el estándar para no generar lag perceptible
 				sleep(0.1)
@@ -520,6 +591,18 @@ class ClipMonitorGame(Thread):
 				if clip is None:
 					sleep(self.tiempo / 2)
 					continue
+					
+				# No procesar si el texto está vacío
+				if not clip.strip():
+					sleep(self.tiempo / 2)
+					continue
+					
+				# Ignorar procesos de limpieza automáticos
+				cleaned_clip = clip.strip().lower()
+				if cleaned_clip in ["off", "echo off", "echo está desactivado.", "echo está desactivado", "echo is off.", "echo is off"]:
+					sleep(self.tiempo / 2)
+					continue
+					
 				try:
 					# Usamos un bloque try-finally para asegurar que el candado siempre se libere
 					self.__candado.acquire()
