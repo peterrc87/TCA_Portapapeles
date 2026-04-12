@@ -68,7 +68,7 @@ El historial de portapapeles de Windows puede tener entradas duplicadas si usamo
 
 ## Registro de cambios
 
-## Versión 0.6.0.
+## Versión 0.6.1.
 
 * El complemento pasa a llamarse TCA-Portapapeles, cedido por Héctor J. Benítez Corredera.
 
@@ -86,11 +86,15 @@ El historial de portapapeles de Windows puede tener entradas duplicadas si usamo
 
 * Mejorado el historial del portapapeles: ahora soporta texto con formato, antes solo admitía texto plano.
 
-* El historial ahora también admite archivos de cualquier tipo, no solo texto.
+* El historial ahora también admite archivos de cualquier tipo y carpetas, no solo texto.
 
 * Se conservará el último texto o archivo copiado en el portapapeles tras reiniciar NVDA, comportamiento nativo por defecto de Windows.
 
 * Ampliada la compatibilidad: el complemento es compatible desde NVDA 2021.0 hasta NVDA 2026.1.
+
+* Corregido conflicto con complemento: Corrector_ortográfico.
+
+* Actualizado idioma turco.
 
 * Otras correcciones y mejoras internas.
 
